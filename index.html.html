@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #f9f9f9; color: #222; scroll-behavior: smooth; }
+    
+    /* Navbar */
+    .navbar { background: #111; }
+    .navbar-brand { font-weight: 700; color: #ff4f8b !important; text-transform: uppercase; letter-spacing: 1px; }
+    .nav-link { color: #fff !important; font-weight: 600; margin: 0 5px; }
+    .nav-link:hover, .nav-link.active { color: #ff4f8b !important; }
+
+    /* Header */
+    .header-section { background: url('https://png.pngtree.com/thumb_back/fh260/background/20250225/pngtree-a-light-colored-watercolor-work-image_16959128.jpg') center/cover no-repeat; padding: 100px 20px 60px; text-align: center; position: relative; }
+    .header-section h1 { font-size: 3rem; font-weight: 900; text-transform: uppercase; color: #111; }
+    .header-section h1 span { color: #ff4f8b; }
+    .header-img { width: 120px; border-radius: 50%; border: 5px solid #ff4f8b; margin-bottom: 15px; }
+    .sub-title { background: #ff4f8b; display: inline-block; padding: 6px 14px; color: #fff; border-radius: 10px; margin-bottom: 15px; font-weight: bold; }
+
+    /* About */
+    .about { background: #fff; border-radius: 20px; padding: 30px; margin: 30px auto; max-width: 900px; box-shadow: 0px 4px 12px rgba(0,0,0,0.1); }
+    .about h2 { font-family: 'Caveat', cursive; font-size: 2rem; color: #ff4f8b; }
+
+    /* Skills */
+    .skills, .languages { background: #fff; border-radius: 20px; padding: 20px; margin-top: 20px; box-shadow: 0px 4px 12px rgba(0,0,0,0.1); }
+    .skills h3, .languages h3 { font-weight: bold; color: #111; margin-bottom: 15px; }
+
+    /* Project cards */
+    .project-card { background: #fff; padding: 20px; border-radius: 15px; border: 2px solid transparent; box-shadow: 0 4px 10px rgba(0,0,0,0.05); cursor: pointer; transition: all 0.3s ease; text-align: center; }
+    .project-card:hover { border-color: #ff4f8b; box-shadow: 0 6px 15px rgba(255,79,139,0.3); transform: translateY(-5px); }
+    .project-card.active { border-color: #ff4f8b; background: #fff0f6; box-shadow: 0 6px 20px rgba(255,79,139,0.5); }
+
+    /* Footer */
+    footer { background: #111; color: #fff; padding: 15px; text-align: center; margin-top: 30px; }
+
+    /* Auth screens */
+    #auth-screen {
+      background: rgba(0,0,0,0.8);
+      display:flex; align-items:center; justify-content:center; flex-direction:column;
+      position:fixed; top:0; left:0; width:100%; height:100%; z-index:10000;
+    }
+    .auth-box {
+      background:white; padding:30px; border-radius:15px; max-width:400px; width:90%; text-align:center;
+    }
+    .auth-box a { display:block; margin-top:10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- Auth Screens -->
+  <div id="auth-screen">
+    <!-- Login -->
+    <div class="auth-box" id="login-box">
+      <h3>Login</h3>
+      <input type="text" id="login-username" class="form-control mb-2" placeholder="Username" autofocus>
+      <input type="password" id="login-password" class="form-control mb-2" placeholder="Password">
+      <button onclick="login()" class="btn btn-primary w-100">Login</button>
+      <p id="login-message" class="mt-2"></p>
+      <a onclick="showRegister()">Don’t have an account? Register</a>
+    </div>
+
+    <!-- Register -->
+    <div class="auth-box" id="register-box" style="display:none;">
+      <h3>Register</h3>
+      <input type="text" id="reg-username" class="form-control mb-2" placeholder="Username">
+      <input type="email" id="reg-email" class="form-control mb-2" placeholder="Email">
+      <input type="password" id="reg-password" class="form-control mb-2" placeholder="Password">
+      <input type="password" id="reg-confirm" class="form-control mb-2" placeholder="Confirm Password">
+      <button onclick="register()" class="btn btn-success w-100">Register</button>
+      <p id="register-message" class="mt-2"></p>
+      <a onclick="showLogin()">Already have an account? Login</a>
+    </div>
+  </div>
+
+ <!-- New Navbar (fixed top) -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Portfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
+          <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="nav-item"><a href="#LOGOUT" class="nav-link" id="logoutBtn">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="header-section" class="about container">
+    <img src="https://scontent.fmnl17-1.fna.fbcdn.net/v/t39.30808-1/485421123_1806923246539618_6236066721517395458_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=101&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeGFN9EVZV9YYIPIoHQ1qWY9Bmd7zRO0UF8GZ3vNE7RQX3_XEvMHvr5m_1DTLiuwwk18KjwlL4KTRYqVTsh91luY&_nc_ohc=KGdXA_2hWycQ7kNvwGOHdB_&_nc_oc=AdlANmwR5xRhRbv2oGkAGWE3-yhtbtGJ8hV0hQsyY0E7TpIgmZyp-zXtmyjOZbgOgSc&_nc_zt=24&_nc_ht=scontent.fmnl17-1.fna&_nc_gid=_76djiKApeGzFYlsFjh3rw&oh=00_AfYt-koOKdDwuoNeLDD6IB5HGTjj3PP6aN1w7f9oqoHF1g&oe=68D0610D" alt="Profile" class="header-img">
+    <div class="sub-title">Hello! I'm</div>
+    <h1><span>Untalan, Princess Althea</span></h1>
+    <h1> Mae Sanchez</h1>
+  </section>
+
+  <!-- 🔹 Welcome Modal -->
+  <div class="modal fade" id="welcomeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-header" style="background:#ff4f8b; color:white;">
+          <h5 class="modal-title">🎉 Welcome!</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <h4 id="welcomeUser"></h4>
+          <p>Happy to see you back in your portfolio!</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary w-100" data-bs-dismiss="modal">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔹 Logout Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="logoutToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        ✅ You have successfully logged out.
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- (Rest of your About, Skills, Projects, Contact, etc...) -->
+   <!-- About -->
+<section id="about" class="about container py-5">
+  <div class="row align-items-center">
+    <!-- Text Section -->
+    <div class="col-md-8">
+      <h2>Hi, it's me Thea</h2>
+      <p>
+        I’m a 21-year-old web development student from Rosario, Batangas, currently in my 3rd year taking up BS Information Technology major in Networking Technology. I love creating websites and applications that are both useful and enjoyable to use, and I’m always eager to learn new technologies and stay updated with the latest trends in the IT world. I enjoy working with people, solving problems, and transforming creative ideas into real projects. As I continue to grow in this field, I am also exploring cybersecurity, aiming to build a future where I can contribute to making the digital world both innovative and secure.
+      </p>
+    </div>
+    <!-- Image Section -->
+    <div class="col-md-4 text-center">
+      <img src="https://scontent.fmnl17-8.fna.fbcdn.net/v/t39.30808-6/475743287_1768833227015287_5985644153916488180_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHPw_eKUJAYGy36cZADeqCztqy_hu0uslC2rL-G7S6yULgk7wLC1Ifgh7wDp0AJpG8SK2Gprk8uO7rNYjsRf2ju&_nc_ohc=bze2MtmBbh0Q7kNvwGpw5ga&_nc_oc=AdnHL_r7tAqnpc6WThGktZltiKwJKstBAmp1AJb6mu2I3tGbMh2ZwECd0CWgj75nSTo&_nc_zt=23&_nc_ht=scontent.fmnl17-8.fna&_nc_gid=XRkGOMnA_5R3J4mW3rL2iA&oh=00_AfbJ1FF2WuxkRmvVUahT0z1n12cej39NoSQ0lSZOMA-8Yw&oe=68D0A027" alt="Profile Picture" class="img-fluid rounded-circle shadow">
+    </div>
+  </div>
+</section>
+
+
+ <!-- Skills -->
+<div class="container my-5" id="skills">
+  <h3 class="text-center mb-4"><i class="fas fa-lightbulb"></i> Skills</h3>
+  <div class="row g-4">
+    
+    <!-- Box 1: Technical Skills -->
+    <div class="col-md-4">
+      <div class="p-4 shadow rounded bg-white h-100">
+        <h4 class="text-center">💻 Technical Skills</h4>
+
+        <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="20"> HTML/CSS</p>
+        <div class="progress mb-3">
+          <div class="progress-bar bg-info" style="width: 65%;">65%</div>
+        </div>
+
+        <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="20"> JavaScript</p>
+        <div class="progress mb-3">
+          <div class="progress-bar bg-warning text-dark" style="width: 50%;">50%</div>
+        </div>
+
+        <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="20"> Java</p>
+        <div class="progress mb-3">
+          <div class="progress-bar bg-danger" style="width: 35%;">35%</div>
+        </div>
+
+        <p><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="20"> Python</p>
+        <div class="progress mb-3">
+          <div class="progress-bar bg-success" style="width: 18%;">18%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Box 2: Tools & Technologies -->
+    <div class="col-md-4">
+      <div class="p-4 shadow rounded bg-white h-100">
+        <h4 class="text-center">🛠 Tools & Technologies</h4>
+        <ul class="list-unstyled">
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" width="20"> Git & GitHub</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" width="20"> Bootstrap</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" width="20"> VS Code</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="20"> MySQL</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" width="20"> Figma</li>
+          <li>🌐 REST APIs</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Box 3: Other Skills -->
+    <div class="col-md-4">
+      <div class="p-4 shadow rounded bg-white h-100">
+        <h4 class="text-center">✨ Other Skills</h4>
+        <ul class="list-unstyled">
+          <li>🤝 Teamwork & Collaboration</li>
+          <li>🧩 Problem-Solving & Critical Thinking</li>
+          <li>🎨 Creativity & Innovation</li>
+          <li>⏳ Adaptability & Time Management</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Projects -->
+<section id="projects" class="projects container my-5">
+  <h2 class="text-center mb-4" style="color:#ff4f8b; font-family:'Caveat', cursive; font-size:2rem;">
+    Projects
+  </h2>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="project-card p1">
+        <h3>01</h3>
+        <p><b>Music Manager</b></p>
+        <p>"We developed a Music Manager application in C++ that helps users organize their music collection. The application allows users to add songs, search by title or artist, and create playlists to keep everything organized. Through this project, our team gained valuable experience in using structs, handling files, and managing data efficiently."</p>
+        <p><b>Languages & Tools:</b> C++, Terminal/Console.</p>
+      </div>
+    </div>
+   <div class="col-md-6">
+      <div class="project-card p3">
+        <h3>03</h3>
+        <p><b>Donation Web</b></p>
+         <p>"I contributed to a web-based donation platform by creating detailed documentation to guide users and administrators through the system. While developers built the full-stack functionality, I focused on explaining features clearly and ensuring the platform is easy to understand and use."</p>
+        <p><b>Languages & Tools:</b> PHP, HTML, CSS, JavaScript, MySQL</p>
+      </div>
+    </div>
+     <div class="col-md-6">
+      <div class="project-card p2">
+        <h3>02</h3>
+        <p><b>Scholarly Exchange:</b> A School Assistance Forum and Hub</p>
+        <p>"As a team, we created Scholarly Exchange, a web-based platform that provides students with a space to ask questions, share resources, and collaborate in their studies. The system also gives administrators tools to oversee activity and manage content. Working on this project strengthened our collaboration, improved our technical skills, and deepened our understanding of how to combine front-end and back-end development to deliver a practical educational solution."</p>
+        <p><b>Languages & Frameworks:</b> PHP, HTML, CSS, JavaScript, MySQL</p>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <div class="project-card p4">
+        <h3>04</h3>
+        <p><b>A Reward-Driven Smart Recycling System with RFID</b>User Identification and IoT-Based Monitoring</p>
+        <p>We are developing a smart recycling system that uses RFID to identify users and IoT sensors to track recycling in real time. The system rewards participation and helps promote sustainable habits while giving us experience in hardware-software integration and real-time data management."</p>
+        <p><b>Languages & Frameworks/Tools:</b> C++, Arduino, IoT Sensors, RFID Technology.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Experience -->
+<section id="experience" class="experience container my-5">
+  <h2 class="mb-4 text-center">📜 Certifications and Training</h2>
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>Title</th>
+          <th>Organizer / Venue</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SCRATCHLOGIC: Unraveling the Secrets of Programming</td>
+          <td>Batangas State University - Lipa Campus</td>
+          <td>September 15, 2023</td>
+        </tr>
+        <tr>
+          <td>TECHSYNERGY: Navigating the Digital Landscape 2023 - Connecting Concepts, Bridging Technologies</td>
+          <td>Batangas State University - Lipa Campus</td>
+          <td>December 4, 2023</td>
+        </tr>
+        <tr>
+          <td>BITCON 2024: Navigating the Future of Technology – Integration, Innovation, and Security</td>
+          <td>Lipa Academy for Sports, Culture and Arts Convention Center, Dagatan, Lipa City</td>
+          <td>April 6, 2024</td>
+        </tr>
+        <tr>
+          <td>DATABIZ Conference 2024: Equipping Tomorrow's Innovators with Data Science, AI, and Business Analytics</td>
+          <td>Lipa Academy for Sports, Culture and Arts Convention Center, Dagatan, Lipa City</td>
+          <td>November 9, 2024</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+    <!-- Contact -->
+  <section id="contact" class="contact-section container my-5">
+    <h2 class="text-center mb-4" style="color:#ff4f8b; font-family:'Caveat', cursive; font-size:2rem;">
+      Get in Touch
+    </h2>
+    <div class="row">
+
+      <!-- Contact Info -->
+      <div class="col-md-5">
+        <div class="contact-info p-4 shadow rounded bg-white">
+          <h3 style="color:#ff4f8b;">Contact Information</h3>
+          <p><i class="fas fa-envelope"></i> untalanalthea8@email.com</p>
+          <p><i class="fas fa-phone"></i> +63 930 108 0789</p>
+          <p><i class="fas fa-map-marker-alt"></i> Rosario, Batangas, Philippines</p>
+          <div class="social-icons mt-3">
+            <a href="#" class="me-2"><i class="fab fa-github"></i></a>
+            <a href="#" class="me-2"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🚨 Contact Form using EmailJS -->
+      <div class="col-md-7">
+        <div class="bg-white p-4 rounded shadow">
+          <h4 class="mb-3">Send me a message</h4>
+          <input type="text" id="name" class="form-control mb-3" placeholder="Your Name" required>
+          <input type="email" id="email" class="form-control mb-3" placeholder="Your Email" required>
+          <input type="text" id="subject" class="form-control mb-3" placeholder="Subject" required>
+          <textarea id="message" rows="5" class="form-control mb-3" placeholder="Your Message" required></textarea>
+          <button onclick="sendEmail()" class="btn w-100" style="background:#6c63ff; color:white;">
+            Send Message
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EmailJS Script -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function() {
+      // ⚠️ Palitan ng sarili mong Public Key mula EmailJS dashboard
+      emailjs.init("YOUR_PUBLIC_KEY");
+    })();
+
+    function sendEmail() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const subject = document.getElementById("subject").value;
+      const message = document.getElementById("message").value;
+
+      // ⚠️ Palitan ng sarili mong Service ID at Template ID mula EmailJS
+      emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+        from_name: name,
+        from_email: email,
+        subject: subject,
+        message: message
+      }).then(
+        () => {
+          alert("✅ Message Sent Successfully!");
+        },
+        (error) => {
+          alert("❌ Failed to send: " + error.text);
+        }
+      );
+    }
+  </script>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Princess Althea Untalan. All rights reserved.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Default credentials
+    const defaultUser = { username: "admin", password: "12345" };
+
+    function showLogin(){
+      document.getElementById("login-box").style.display="block";
+      document.getElementById("register-box").style.display="none";
+      document.getElementById("login-username").focus();
+    }
+    function showRegister(){
+      document.getElementById("login-box").style.display="none";
+      document.getElementById("register-box").style.display="block";
+      document.getElementById("reg-username").focus();
+    }
+
+    // Login
+    function login() {
+      const u = document.getElementById("login-username").value.trim();
+      const p = document.getElementById("login-password").value.trim();
+      const m = document.getElementById("login-message");
+
+      if(!u || !p){ 
+        m.style.color="red"; 
+        m.textContent="❌ Please enter username and password."; 
+        return; 
+      }
+
+      if(u===defaultUser.username && p===defaultUser.password){
+        m.style.color="green"; 
+        m.textContent="✅ Login successful!";
+
+        // Hide login screen
+        setTimeout(()=>{
+          document.getElementById("auth-screen").style.display="none";
+
+          // Show welcome modal
+          document.getElementById("welcomeUser").textContent = `Welcome, ${u}!`;
+          const modalEl = document.getElementById("welcomeModal");
+          const modal = new bootstrap.Modal(modalEl);
+          modal.show();
+
+          // Auto-close after 3s
+          setTimeout(()=> modal.hide(), 3000);
+
+        },800);
+
+      } else {
+        m.style.color="red"; 
+        m.textContent="❌ Incorrect username or password.";
+      }
+    }
+
+    // Register
+function register() {
+  const u = document.getElementById("reg-username").value.trim();
+  const e = document.getElementById("reg-email").value.trim();
+  const p = document.getElementById("reg-password").value;
+  const c = document.getElementById("reg-confirm").value;
+  const m = document.getElementById("register-message");
+
+  // ✅ Regex for email validation
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // ✅ Password must be at least 8 chars, include letter & number
+  const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+
+  if(!u || !e || !p || !c){ 
+    m.style.color="red"; 
+    m.textContent="❌ Please fill in all fields."; 
+    return; 
+  }
+
+  if(!emailPattern.test(e)){
+    m.style.color="red";
+    m.textContent="❌ Please enter a valid email address (ex: name@email.com).";
+    return;
+  }
+
+  if(!passwordPattern.test(p)){
+    m.style.color="red";
+    m.textContent="❌ Password must be at least 8 characters long and contain both letters and numbers.";
+    return;
+  }
+
+  if(p!==c){ 
+    m.style.color="red"; 
+    m.textContent="❌ Passwords do not match."; 
+    return; 
+  }
+
+  // ✅ Save new credentials
+  defaultUser.username = u;
+  defaultUser.password = p;
+
+  m.style.color="green"; 
+  m.textContent="✅ Registration successful!";
+  setTimeout(()=>{ showLogin(); },1000);
+}
+
+// Logout (reset fields + show login screen + toast)
+document.getElementById("logoutBtn").addEventListener("click", ()=>{
+  // ✅ Reset login & register fields
+  document.getElementById("login-username").value = "";
+  document.getElementById("login-password").value = "";
+  document.getElementById("login-message").textContent = "";
+  document.getElementById("reg-username").value = "";
+  document.getElementById("reg-email").value = "";
+  document.getElementById("reg-password").value = "";
+  document.getElementById("reg-confirm").value = "";
+  document.getElementById("register-message").textContent = "";
+
+  // ✅ Show login screen immediately
+  document.getElementById("auth-screen").style.display = "flex";
+  showLogin();
+
+  // ✅ Show logout toast (bottom right)
+  const toastEl = document.getElementById("logoutToast");
+  const toast = new bootstrap.Toast(toastEl, { delay: 2500 });
+  toast.show();
+});
+
+
+
+    // Highlight active nav link
+    const sections = document.querySelectorAll("section, footer");
+    const navLinks = document.querySelectorAll(".nav-link");
+    window.addEventListener("scroll", ()=>{
+      let current="";
+      sections.forEach(section=>{
+        const sectionTop = section.offsetTop - 100;
+        if(pageYOffset >= sectionTop) current=section.getAttribute("id");
+      });
+      navLinks.forEach(link=>{
+        link.classList.remove("active");
+        if(link.getAttribute("href")==="#" + current) link.classList.add("active");
+      });
+    });
+
+    // Show login by default
+    showLogin();
+  </script>
+</body>
+</html>
